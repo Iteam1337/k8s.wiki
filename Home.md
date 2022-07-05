@@ -1,5 +1,3 @@
-# Kubernetes
-
 This wiki documents how we use kubernetes at Iteam. Our main focus is to keep things simple and to use Swedish clouds.
 
 ## Preparing a new cluster
