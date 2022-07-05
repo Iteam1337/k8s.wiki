@@ -10,6 +10,10 @@ The instance(s) running the master node(s) will only be tasked with orchestratin
 
 > 2 VCPU, 4 GB RAM, 100 GB storage, Ubuntu 22.04 (LTS)
 
+### Network
+
+Assign the following [security groups](https://github.com/Iteam1337/k8s/wiki/Network): `Kubernetes`, `SSH`, `Public`.
+
 ## Worker node(s)
 
 Your worker nodes will require a bit more resources since they will be tasked to run application containers.
@@ -19,6 +23,10 @@ Your worker nodes will require a bit more resources since they will be tasked to
 > 4 VCPU, 8 GB RAM, 100 GB storage, Ubuntu 22.04 (LTS)
 
 The specs above are just an example for a typical worker node. Do not worry if you get it wrong because adding new nodes at a later time is very straightforward and you can have worker nodes with mixed specs for different applications in a single cluster.
+
+### Network
+
+Assign the following [security groups](https://github.com/Iteam1337/k8s/wiki/Network): `SSH`, `Public`.
 
 ## Settings
 
