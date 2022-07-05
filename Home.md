@@ -16,4 +16,16 @@ Before you start, checkout the [network](https://github.com/Iteam1337/k8s/wiki/N
 
 ### Creating your master node
 
-First of all, [create a new instance](https://github.com/Iteam1337/k8s/wiki/Instances#master-nodes) for the master node. Once it is up and running, ssh into it and setup k3s.
+The first step is [creating a new instance](https://github.com/Iteam1337/k8s/wiki/Instances#master-nodes) that will be the kubernetes master node. 
+
+### Setup your kubernetes master
+
+Once the master instance is up and running, ssh into it and setup k3s.
+
+```shell
+ssh ubuntu@13.37.0.1 # Replace 13.37.0.1 with the correct IP
+curl -sfL https://get.k3s.io | sh - # https://k3s.io/
+```
+
+### Create worker node(s)
+
