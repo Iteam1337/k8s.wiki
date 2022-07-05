@@ -14,4 +14,4 @@ This guide assumes that you are at least familiar with kubernetes and basic linu
 
 ### Creating your master node
 
-First of all, create a new instance (TODO: Link to instances page) for the master node. Once it is up and running, ssh into it and setup k3s.
+First of all, [create a new instance](https://github.com/Iteam1337/k8s/wiki/Instances#master-nodes) for the master node. Once it is up and running, ssh into it and setup k3s.
