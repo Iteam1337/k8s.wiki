@@ -11,16 +11,10 @@ The master node(s) will only be in charge of orchestrating the kubernetes cluste
 ### Example cluster
 
 1 master node:
-> 2 VCPU
-> 4 GB RAM
-> 100 GB storage
-> Ubuntu 22.04 (LTS)
+> 2 VCPU, 4 GB RAM, 100 GB storage, Ubuntu 22.04 (LTS)
 
 3 worker nodes:
-> 4 VCPU
-> 8 GB RAM
-> 100 GB storage
-> Ubuntu 22.04 (LTS)
+> 4 VCPU, 8 GB RAM, 100 GB storage, Ubuntu 22.04 (LTS)
 
 ## Installing kubernetes
 
