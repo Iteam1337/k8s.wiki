@@ -12,6 +12,8 @@ You will need at least a couple of linux servers or the ability to create at lea
 
 This guide assumes that you are at least familiar with kubernetes and basic linux tools such as ssh.
 
+Before you start, checkout the [network](https://github.com/Iteam1337/k8s/wiki/Network) page and create the security groups so they are available when you need them.
+
 ### Creating your master node
 
 First of all, [create a new instance](https://github.com/Iteam1337/k8s/wiki/Instances#master-nodes) for the master node. Once it is up and running, ssh into it and setup k3s.
