@@ -2,19 +2,21 @@ The safest way to do networking is to deny all traffic by default and only allow
 
 Make sure you have the following security groups setup and assigned to your instances.
 
-## Kubernetes
+## Security Groups
+
+### Kubernetes
 
 > 6443 TCP
 
 The worker nodes communicate with the master node over TCP. When using k3s the port number is 6443, so you need to allow traffic between your instances on this port. If you also intend to use kubectl from another device outside of the cloud host you will need to open this port externally as well. It is recommended that you only allow traffic from your own IP.
 
-## SSH
+### SSH
 
 > 22 TCP
 
 It is recommended you only allow SSH traffic from known IP addresses. In addition SSH should be setup with `PasswordAuthentication no`.
 
-## Public
+### Public
 
 > 80, 443 TCP
 
