@@ -2,7 +2,7 @@ This wiki documents how we use kubernetes at Iteam. Our main focus is to keep th
 
 ## OpenStack
 
-In our examples we are using Swedish clouds such as ElastX and SafeSpring. They are based on OpenStack, so we have chosen to use their terminology.
+In our examples we are using Swedish clouds such as [ElastX](https://ops.elastx.cloud/auth/login) and [SafeSpring](https://v2.dashboard.sto1.safedc.net/dashboard/auth/login). They are both based on OpenStack, so the guide is using their terminology.
 
 ## Setting up a new cluster
 
