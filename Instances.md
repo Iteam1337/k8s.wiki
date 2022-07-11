@@ -1,6 +1,6 @@
 # Instances
 
-A cluster needs at least one master node and at least one worker node. Since we are focusing on using OpenStack based cloud services, each node is a virtual machine. A virtual machine is called an instance in OpenStack.
+A cluster needs at least one master node and at least one worker node. In OpenStack a virtual machine is called an `instance` so that is the term used below. Each node will be run on an instance of their own. Each node could be run on separate physical servers as well when not using OpenStack.
 
 ## Master node(s)
 

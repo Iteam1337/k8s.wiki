@@ -2,11 +2,11 @@ This wiki documents how we use kubernetes at Iteam. Our main focus is to keep th
 
 ## OpenStack
 
-In our examples we are using Swedish clouds such as [ElastX](https://ops.elastx.cloud/auth/login) and [SafeSpring](https://v2.dashboard.sto1.safedc.net/dashboard/auth/login). They are both based on OpenStack, so the guide is using their terminology.
+In our examples we are using Swedish clouds such as [ElastX](https://ops.elastx.cloud/auth/login) and [SafeSpring](https://v2.dashboard.sto1.safedc.net/dashboard/auth/login). They are both based on OpenStack, so this guide is using their terminology.
 
 ## Setting up a new cluster
 
-### Requirements
+### 1. Requirements
 
 You will need at least a couple of linux servers or the ability to create at least two virtual machines or instances. The guide will assume you are using an OpenStack environment so you may need to read between the lines if you are using something else. We are using Ubuntu Server 22.04 (LTS) but kubernetes and docker is available on most modern distributions.
 
@@ -14,18 +14,44 @@ This guide assumes that you are at least familiar with kubernetes and basic linu
 
 Before you start, checkout the [network](https://github.com/Iteam1337/k8s/wiki/Network) page and create the security groups so they are available when you need them.
 
-### Creating your master node
+### 2. Creating your master node
 
-The first step is [creating a new instance](https://github.com/Iteam1337/k8s/wiki/Instances#master-nodes) that will be the kubernetes master node. 
+Setup a new instance and open the necessary ports. See the [instances documentation](https://github.com/Iteam1337/k8s/wiki/Instances#master-nodes) for details. Once it is up and running make sure you can access it via ssh.
 
-### Setup your kubernetes master
+### 3. Setup your kubernetes master
 
-Once the master instance is up and running, ssh into it and setup k3s.
+Once the master instance is up and running, ssh into it and setup k3s. The following snippet is taken from the [k3s documentation](https://rancher.com/docs/k3s/latest/en/installation/install-options/).
 
 ```shell
 ssh ubuntu@13.37.0.1 # Replace 13.37.0.1 with the correct IP
 curl -sfL https://get.k3s.io | sh - # https://k3s.io/
 ```
 
-### Create worker node(s)
+Once k3s is running, verify the cluster by running some kubectl command on it. It should look something like this:
 
+```shell
+ubuntu@my-master-node:~$ sudo kubectl get node
+NAME                 STATUS     ROLES                  AGE     VERSION
+my-master-node       Ready      control-plane,master   5m      v1.23.6+k3s1
+```
+
+### 4. Create worker node(s)
+
+OpenStack supports running a script inside each node node that is created. This is called the customization script (or --user-data when running the CLI). According to the docs the script can be up to 16 kB so there is really room for doing a lot of stuff. We will scratch the surface a little by having our node(s) install k3s and join the kubernetes cluster.
+
+- **K3S_URL** is the URL to the kubernetes API on the master node
+- **K3S_TOKEN** is found by running `ssh ubuntu@13.37.0.1 sudo cat /var/lib/rancher/k3s/server/node-token`
+
+Modify the variables and then enter the whole script as your customization script when creating the worker node(s).
+
+```shell
+#!/bin/bash
+
+K3S_URL=https://13.37.0.1:6443
+K3S_TOKEN="K109bd91178d4de34b1b2cd8171e10344752b1be594af3772503a2cd8b4c4d11142::server:31baaa142225fd9330083e7121bd0119"
+
+curl -sfL https://get.k3s.io | sh -
+systemctl enable --now k3s-agent
+```
+
+See the [instances documentation](https://github.com/Iteam1337/k8s/wiki/Instances#worker-nodes) for details on how to configure the worker node(s).
