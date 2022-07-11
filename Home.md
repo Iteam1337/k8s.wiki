@@ -1,18 +1,25 @@
-This wiki documents how we use kubernetes at Iteam. Our main focus is to keep things simple and to use Swedish clouds.
+This wiki documents how we use kubernetes at Iteam. Our main focus is to keep things simple and to use Swedish clouds such as [ElastX](https://ops.elastx.cloud/auth/login) and [SafeSpring](https://v2.dashboard.sto1.safedc.net/dashboard/auth/login).
 
-## OpenStack
+## Terminology
 
-In our examples we are using Swedish clouds such as [ElastX](https://ops.elastx.cloud/auth/login) and [SafeSpring](https://v2.dashboard.sto1.safedc.net/dashboard/auth/login). They are both based on OpenStack, so this guide is using their terminology.
+We have chosen to use cloud providers that are based on OpenStack, therefore this guide is using terminology based on that. If you are familiar with OpenStack or AWS for example, you will feel right at home.
+
+- **Instance:** a virtual machine
+- **Image:** an operating system ready to be installed on an instance
+- **Key pair:** certificate or ssh key
+- **Security Group:** a set of network rules
 
 ## Setting up a new cluster
+
+This guide assumes that you are at least familiar with kubernetes and basic linux tools such as ssh.
 
 ### 1. Requirements
 
 You will need at least a couple of linux servers or the ability to create at least two virtual machines or instances. The guide will assume you are using an OpenStack environment so you may need to read between the lines if you are using something else. We are using Ubuntu Server 22.04 (LTS) but kubernetes and docker is available on most modern distributions.
 
-This guide assumes that you are at least familiar with kubernetes and basic linux tools such as ssh.
+Before you start, checkout the [network](https://github.com/Iteam1337/k8s/wiki/Network) page and create the security groups described there so they are available when you need them.
 
-Before you start, checkout the [network](https://github.com/Iteam1337/k8s/wiki/Network) page and create the security groups so they are available when you need them.
+> NOTE: On SafeSpring you should only assign one network to each node. So pick _public_ when you assign a network to instances.
 
 ### 2. Creating your master node
 
@@ -39,10 +46,10 @@ my-master-node       Ready      control-plane,master   5m      v1.23.6+k3s1
 
 OpenStack supports running a script inside each node node that is created. This is called the customization script (or --user-data when running the CLI). According to the docs the script can be up to 16 kB so there is really room for doing a lot of stuff. We will scratch the surface a little by having our node(s) install k3s and join the kubernetes cluster.
 
-- **K3S_URL** is the URL to the kubernetes API on the master node
-- **K3S_TOKEN** is found by running `ssh ubuntu@13.37.0.1 sudo cat /var/lib/rancher/k3s/server/node-token`
+- **K3S_URL** is the URL to the kubernetes API on a master node.
+- **K3S_TOKEN** is found by running `ssh ubuntu@13.37.0.1 sudo cat /var/lib/rancher/k3s/server/node-token` where 13.37.0.1 is a master node.
 
-Modify the variables and then enter the whole script as your customization script when creating the worker node(s).
+Modify the variables and then enter the whole script as your customization script when creating the worker node(s). It is also fine if you ssh into each worker node once they are setup and run the script manually.
 
 ```shell
 #!/bin/bash
