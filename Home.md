@@ -11,13 +11,13 @@ We have chosen to use cloud providers that are based on OpenStack, therefore thi
 
 ## Setting up a new cluster
 
-This guide assumes that you are at least familiar with kubernetes and basic linux tools such as ssh.
+This guide assumes that you are at least familiar with kubernetes handy with a terminal window.
 
 ---
 
-### 1. Requirements
+### 1. Check requirements
 
-You will need at least a couple of linux servers or the ability to create at least two virtual machines or instances. The guide will assume you are using an OpenStack environment so you may need to read between the lines if you are using something else. We are using Ubuntu Server 22.04 (LTS) but kubernetes and docker is available on most modern distributions.
+You will need at least a couple of linux instances (virtual or physical). The guide will assume you are using an OpenStack environment so you may need to read between the lines if you are using something else. We are using Ubuntu Server 22.04 (LTS) here but kubernetes and docker is available on most modern distributions.
 
 Before you start, checkout the [network](https://github.com/Iteam1337/k8s/wiki/Network) page and create the security groups described there so they are available when you need them.
 
@@ -25,13 +25,13 @@ Before you start, checkout the [network](https://github.com/Iteam1337/k8s/wiki/N
 
 ---
 
-### 2. Creating your master node
+### 2. Setup the master instance
 
-Setup a new instance and open the necessary ports. See the [instances documentation](https://github.com/Iteam1337/k8s/wiki/Instances#master-nodes) for details. Once it is up and running make sure you can access it via ssh.
+Setup a new instance and open the necessary ports. See the [instances documentation](https://github.com/Iteam1337/k8s/wiki/Instances#master-nodes) for details. Once it is up and running verify that you can access it via ssh.
 
 ---
 
-### 3. Setup your kubernetes master
+### 3. Setup the kubernetes master node
 
 Once the master instance is up and running, ssh into it and setup k3s. The following snippet is taken from the [k3s documentation](https://rancher.com/docs/k3s/latest/en/installation/install-options/).
 
@@ -50,7 +50,7 @@ my-master-node       Ready      control-plane,master   5m      v1.23.6+k3s1
 
 ---
 
-### 4. Create worker node(s)
+### 4. Create worker instance(s)
 
 OpenStack supports running a script inside each node node that is created. This is called the customization script (or --user-data when running the CLI). According to the docs the script can be up to 16 kB so there is really room for doing a lot of stuff. We will scratch the surface a little by having our node(s) install k3s and join the kubernetes cluster.
 
@@ -87,3 +87,11 @@ my-worker-node-1     Ready      <none>                 5m    v1.23.6+k3s1
 my-worker-node-2     Ready      <none>                 5m    v1.23.6+k3s1
 my-worker-node-3     Ready      <none>                 5m    v1.23.6+k3s1
 ```
+
+### 6. Setup certmanager
+
+> TODO
+
+### 7. Setup longhorn
+
+> TODO
