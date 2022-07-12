@@ -62,10 +62,7 @@ Modify the variables and then enter the whole script as your customization scrip
 ```shell
 #!/bin/bash
 
-K3S_URL=https://13.37.0.1:6443
-K3S_TOKEN="K109bd91178d4de34b1b2cd8171e10344752b1be594af3772503a2cd8b4c4d11142::server:31baaa142225fd9330083e7121bd0119"
-
-curl -sfL https://get.k3s.io | sh -
+curl -sfL https://get.k3s.io | K3S_URL=https://13.37.0.1:6443 K3S_TOKEN="K109bd91178d4de34b1b2cd8171e10344752b1be594af3772503a2cd8b4c4d11142::server:31baaa142225fd9330083e7121bd0119" sh -
 systemctl enable --now k3s-agent
 ```
 
