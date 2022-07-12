@@ -6,9 +6,11 @@ Make sure you have the following security groups setup and assigned to your inst
 
 ### Kubernetes
 
-> 6443 TCP
+> 6443, 10250 TCP
 
 The worker nodes communicate with the master node over TCP. When using k3s the port number is 6443, so you need to allow traffic between your instances on this port. If you also intend to use kubectl from another device outside of the cloud host you will need to open this port externally as well. It is recommended that you only allow traffic from your own IP.
+
+Port 10250 is used by Kubelet healthcheck.
 
 ### SSH
 
