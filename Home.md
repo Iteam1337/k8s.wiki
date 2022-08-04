@@ -87,5 +87,17 @@ my-worker-node-3     Ready      <none>                 5m    v1.23.6+k3s1
 
 If everything is working correctly you can now add the kube config on your your local machine. The config can be found by running `sudo cat /etc/rancher/k3s/k3s.yaml` on the master node. This can then be inserted as is (if your config file is empty) or in part if you need to patch it together with a previous config. The config should be at ´~/.kube/config` on your local machine.
 
-### 6. Setup certmanager & Longhorn & ngnix ingress & let's encrypt
-If setting up a cluster for anyone external (not iteam) the email in [letsencrypt.yaml](https://github.com/Iteam1337/k8s/blob/main/k8s/letsencrypt.yaml) should be changed from registry@iteam.se to some other email where the client wants to receive notifications from let's encrypt. Then the listed services can be set up by running `skaffold run` in this repo. Thus running /main/skaffold.yaml[skaffold.yaml](https://github.com/Iteam1337/k8s/blob/main/skaffold.yaml).
+### 6. Point the DNS to the worker IPs
+
+For the domain name to resolve your services correctly you need to point your domain service (for example AWS' Route 53) to the IPs of your worker machines. Copy the IPv4 and IPv6 addresses and insert them there.
+
+### 7. Change the host in web.yaml
+
+Change the 'hosts'/'host' properties in [web.yaml](https://github.com/Iteam1337/k8s/blob/main/k8s/web.yaml) to your domain.
+
+### 8. Setup certmanager & Longhorn & ngnix ingress & let's encrypt
+If setting up a cluster for anyone external (not iteam) the email in [letsencrypt.yaml](https://github.com/Iteam1337/k8s/blob/main/k8s/letsencrypt.yaml) should be changed from registry@iteam.se to some other email where the client wants to receive notifications from let's encrypt. Then the listed services can be set up by running `skaffold run` in this repo. Thus running [skaffold.yaml](https://github.com/Iteam1337/k8s/blob/main/skaffold.yaml).
+
+
+### 7. Verify that everything is installed correctly
+Included in the skaffold file is starting a dummy hello-world container. It should now be running on (the root of) your domain. In the default case iteam.services.
