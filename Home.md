@@ -100,4 +100,4 @@ If setting up a cluster for anyone external (not iteam) the email in [letsencryp
 
 
 ### 7. Verify that everything is installed correctly
-Included in the skaffold file is starting a dummy hello-world container. It should now be running on (the root of) your domain. In the default case iteam.services.
+Included in the skaffold file is starting a dummy hello-world container. It should now be running on (the root of) your domain. In the default case https://iteam.services.
