@@ -108,3 +108,10 @@ kubectl patch storageclass local-path -p ‘{“metadata”: {“annotations”:
 
 ### 7. Verify that everything is installed correctly
 Included in the skaffold file is starting a dummy hello-world container. It should now be running on (the root of) your domain. In the default case https://iteam.services.
+
+### 8. (Optional) Prevent scheduling pods to master
+
+To prevent master from getting overloaded with work, and thus not being able to fulfill its responsibility as "master", it is is preferred (but optional) to taint the master node - thus preventing any pods to be deployed there. This can be done with:
+```
+sudo kubectl taint node <your_master_node> node-role.kubernetes.io/master:NoSchedule
+```
