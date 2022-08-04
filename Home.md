@@ -37,7 +37,7 @@ Once the master instance is up and running, ssh into it and setup k3s. The follo
 
 ```shell
 ssh ubuntu@13.37.0.1 # Replace 13.37.0.1 with the correct IP
-curl -sfL https://get.k3s.io | sh - # https://k3s.io/
+curl -sfL https://get.k3s.io | sh - --no-deploy=traefik 
 ```
 
 Once k3s is running, verify the cluster by running some kubectl command on it. It should look something like this:
@@ -97,6 +97,13 @@ Change the 'hosts'/'host' properties in [web.yaml](https://github.com/Iteam1337/
 
 ### 8. Setup certmanager & Longhorn & ngnix ingress & let's encrypt
 If setting up a cluster for anyone external (not iteam) the email in [letsencrypt.yaml](https://github.com/Iteam1337/k8s/blob/main/k8s/letsencrypt.yaml) should be changed from registry@iteam.se to some other email where the client wants to receive notifications from let's encrypt. Then the listed services can be set up by running `skaffold run` in this repo. Thus running [skaffold.yaml](https://github.com/Iteam1337/k8s/blob/main/skaffold.yaml).
+
+### 9. Remove local-path as default storage class
+Since K3's is setting local-path as the default storage class you need to disable it as such, to let longhorn run as default. This can be done with the following command:
+```
+kubectl patch storageclass local-path -p ‘{“metadata”: {“annotations”:{“[storageclass.kubernetes.io/is-default-class](http://storageclass.kubernetes.io/is-default-class)”:“false”}}}’
+```
+# TODO: Find a way to disable local-path as default when setting up k3s
 
 
 ### 7. Verify that everything is installed correctly
