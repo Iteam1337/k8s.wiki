@@ -72,7 +72,7 @@ See the [instances documentation](https://github.com/Iteam1337/k8s/wiki/Instance
 
 ### 5. Verify the cluster
 
-Once the worker node(s) are up and running and they have run the customization script, or you have setup k3s manually, they should now have joined the cluster. You can verify this by runing `kubecl get node` on the master.
+Once the worker node(s) are up and running and they have run the customization script, or you have setup k3s manually, they should now have joined the cluster. You can verify this by runing `kubectl get node` on the master.
 
 The example below shows a cluster with one master and three workers.
 
