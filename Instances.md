@@ -24,6 +24,8 @@ The instance(s) running the master node(s) will only be tasked with orchestratin
 
 Assign the following [security groups](https://github.com/Iteam1337/k8s/wiki/Network): `Kubernetes`, `SSH`, `Public`.
 
+And the `public` network.
+
 ### Worker node(s)
 
 Your worker nodes will require a bit more resources since they will be tasked to run application containers. Configure and name them according to what they will be running. The below example is a typical configuration for a generic worker node.
