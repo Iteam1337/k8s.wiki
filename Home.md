@@ -70,7 +70,7 @@ See the [instances documentation](https://github.com/Iteam1337/k8s/wiki/Instance
 
 ---
 
-### 5. Verify the cluster
+### 5. Verify the cluster & access through CLI
 
 Once the worker node(s) are up and running and they have run the customization script, or you have setup k3s manually, they should now have joined the cluster. You can verify this by runing `kubectl get node` on the master.
 
@@ -84,6 +84,8 @@ my-worker-node-1     Ready      <none>                 5m    v1.23.6+k3s1
 my-worker-node-2     Ready      <none>                 5m    v1.23.6+k3s1
 my-worker-node-3     Ready      <none>                 5m    v1.23.6+k3s1
 ```
+
+If everything is working correctly you can now add the kube config on your your local machine. The config can be found by running `sudo cat /etc/rancher/k3s/k3s.yaml` on the master node. This can then be inserted as is (if your config file is empty) or in part if you need to patch it together with a previous config. The config should be at ´~/.kube/config` on your local machine.
 
 ### 6. Setup certmanager
 
