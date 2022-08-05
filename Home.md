@@ -101,7 +101,7 @@ If setting up a cluster for anyone external (not iteam) the email in [letsencryp
 ### 9. Remove local-path as default storage class
 Since K3's is setting local-path as the default storage class you need to disable it as such, to let longhorn run as default. This can be done with the following command:
 ```
-kubectl patch storageclass local-path -p ‘{“metadata”: {“annotations”:{“[storageclass.kubernetes.io/is-default-class](http://storageclass.kubernetes.io/is-default-class)”:“false”}}}’
+kubectl patch storageclass local-path -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"false"}}}'
 
 # TODO: Find a way to disable local-path as default when setting up k3s
 ```
