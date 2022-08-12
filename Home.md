@@ -37,7 +37,7 @@ Once the master instance is up and running, ssh into it and setup k3s. The follo
 
 ```shell
 ssh ubuntu@13.37.0.1 # Replace 13.37.0.1 with the correct IP
-curl -sfL https://get.k3s.io | sh - --no-deploy=traefik 
+curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--no-deploy traefik" sh -s -
 ```
 
 Once k3s is running, verify the cluster by running some kubectl command on it. It should look something like this:
