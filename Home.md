@@ -117,3 +117,7 @@ To prevent master from getting overloaded with work, and thus not being able to 
 ```
 sudo kubectl taint node <your_master_node> node-role.kubernetes.io/master:NoSchedule
 ```
+
+## References
+
+- https://longhorn.io/docs/1.3.1/deploy/install/
