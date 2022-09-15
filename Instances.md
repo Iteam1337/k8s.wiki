@@ -41,3 +41,15 @@ The specs above are just an example for a typical worker node. Do not worry if y
 Assign the following [security groups](https://github.com/Iteam1337/k8s/wiki/Network): `SSH`, `Public`.
 
 The reason why `Kubernetes` is not needed for the workers is because all Kubernetes communication should be routed through the master node. Thus exposing these ports for the worker nodes would be unnecessary.
+
+## Dependencies
+
+### If using longhorn
+
+The nodes will need iscsid running so that the longhorn csi plugin works.
+
+```shell
+apt -y install iscsi
+systemctl enable iscsid # Start iscsid on boot
+systemctl start iscsid
+```
